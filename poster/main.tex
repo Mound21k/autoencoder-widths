@@ -1,0 +1,277 @@
+% !TeX program = xelatex
+% !TeX root = main.tex
+% Gemini theme (WSS template). Compile with XeLaTeX or LuaLaTeX + BibTeX.
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage[size=custom,width=106.68,height=82.55,scale=1.0]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{ucf}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{qrcode}
+
+% ====================
+% Lengths
+% ====================
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+\newlength{\fullwidth}
+\setlength{\fullwidth}{\dimexpr\paperwidth-2\sepwidth\relax}
+
+% ====================
+% Title
+% ====================
+\title{Which Widths Matter in an Autoencoder? \\ Bottleneck Size, Intrinsic Dimension, and Seed Noise}
+
+\author{MohammadHossein Shamsipoor \inst{1} \and Aida Khaleghi \inst{2} \and Mahdi Eftekhari \inst{1}}
+\institute[shortinst]{
+  \inst{1} \textit{Shahid Bahonar University of Kerman}
+  \samelineand
+  \inst{2} \textit{Iran University of Science and Technology}
+}
+
+% ====================
+% Footer
+% ====================
+\footercontent{
+  \href{https://mound21k.github.io}{mound21k.github.io} \hfill
+  \textbf{11th Winter Seminar Series} \hfill
+  \href{mailto:mohammadhossein.shamsipoor@gmail.com}{mohammadhossein.shamsipoor@gmail.com}}
+
+\begin{document}
+\addtobeamertemplate{headline}{}
+{
+    \begin{tikzpicture}[remember picture,overlay]
+      \node [anchor=north west, inner sep=3cm] at ([xshift=0.0cm,yshift=2.4cm]current page.north west)
+      {\includegraphics[height=8.0cm]{logos/SBUK_logo_white.png}};
+      \node [anchor=north east, inner sep=3cm] at ([xshift=0.0cm,yshift=3cm]current page.north east)
+      {\includegraphics[height=8.5cm]{logos/lab_logo.png}};
+    \end{tikzpicture}
+}
+
+\begin{frame}[t]
+
+% ===================================================== KEY MESSAGE BANNER
+\begin{columns}[t]
+\separatorcolumn
+\begin{column}{\fullwidth}
+  \begin{alertblock}{Key message}
+    \large
+    In over-parameterized MLP autoencoders, \textbf{only the narrowest layer has to be
+    sized}: encoder widths can shrink $32\times$ without a loss penalty.
+    A training-free estimate of the data's intrinsic dimension \textbf{predicts the
+    required bottleneck width on MNIST (14.3 vs.\ 14.5) but not on FashionMNIST
+    (15.5 vs.\ 9.7)}, and the common ``within 2\% of the full model'' sizing rule
+    returns \textbf{random answers when seed noise exceeds the tolerance}.
+  \end{alertblock}
+\end{column}
+\separatorcolumn
+\end{columns}
+
+\begin{columns}[t]
+\separatorcolumn
+
+% ===================================================== COLUMN 1
+\begin{column}{\colwidth}
+
+  \begin{block}{1\quad Motivation}
+    Autoencoders are routinely built with many more units than they need, and
+    their widths are usually chosen by trial and error. We ask \textbf{which
+    widths actually affect the reconstruction error}, and whether \textbf{the
+    required width can be read from the data before training}.
+
+    Earlier work by our group estimated layer capacity from the numerical (QR)
+    rank of the activations. This does not identify the required width: ReLU
+    activations are almost always full rank, and the count depends on an
+    arbitrary tolerance. We instead test a geometric hypothesis based on the
+    \emph{intrinsic dimension} of the data, i.e.\ the number of independent
+    directions along which the data vary locally.
+
+    \vspace{0.5ex}
+    \centering
+    \fcolorbox{wss2}{lightgray!25}{\parbox{0.94\linewidth}{\raggedright
+      \textbf{Hypothesis.} The bottleneck width an autoencoder requires equals the
+      intrinsic dimension of its data; no other width needs to be sized.}}
+  \end{block}
+
+  \begin{block}{2\quad Contributions}
+    \begin{enumerate}
+      \item Encoder width is redundant over $32\times$; only the narrowest layer matters.
+      \item A \textbf{pre-registered} test of the bottleneck against training-free
+        and network-based dimension estimates on two datasets.
+      \item Evidence that ``within $\delta$\%'' sizing rules can be decided by seed
+        noise, and a diagnostic that detects it.
+    \end{enumerate}
+  \end{block}
+
+  \begin{block}{3\quad Method}
+    \textbf{Setting.} MLP autoencoder, encoder $1024\!\to\!512\!\to\!256\!\to\!128\!\to\!w$,
+    mirrored decoder; MNIST and FashionMNIST; one fixed recipe (Adam, cosine schedule,
+    MSE, 100 epochs); \textbf{10 seeds} per configuration, $w\in\{2,\dots,64\}$.
+    \begin{itemize}
+      \item \textbf{Bend:} breakpoint of a two-segment fit of $\log(\text{loss})$
+        vs.\ $\log_2 w$; 90\% interval from 2{,}000 seed bootstraps.
+      \item \textbf{Data side (no training):} TwoNN~\cite{facco2017twonn}, from the
+        ratio $r_2/r_1$ of nearest-neighbour distances; Levina--Bickel~\cite{levina2005mle}
+        and local PCA as secondary estimators, all validated on synthetic manifolds.
+      \item \textbf{Network side:} singular values of the decoder Jacobian
+        $J(z)=\partial\,\mathrm{dec}(z)/\partial z$ that hold 99\% of its energy,
+        i.e.\ the directions the decoder actually uses.
+    \end{itemize}
+    All rules were fixed \emph{before} the data were analysed (\emph{agree}: inside
+    the 90\% interval; \emph{close}: within a factor of 1.5).
+  \end{block}
+
+  \begin{block}{Limitations and next steps}
+    \begin{columns}[c]
+      \begin{column}{0.74\linewidth}
+        \begin{itemize}
+          \item Two small datasets, one MLP architecture, one recipe.
+          \item Bend intervals capture seed noise only, not model-fit error.
+          \item \textbf{Next:} weight data directions by their effect on the loss;
+            extend to CIFAR-10 and convolutional autoencoders.
+        \end{itemize}
+      \end{column}
+      \begin{column}{0.24\linewidth}
+        \centering
+        \qrcode[height=4.2cm]{https://mound21k.github.io}\\[0.3ex]
+        {\scriptsize project page}
+      \end{column}
+    \end{columns}
+  \end{block}
+
+  \begin{block}{References}
+    \scriptsize{\bibliographystyle{plain}\bibliography{poster}}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% ===================================================== COLUMN 2
+\begin{column}{\colwidth}
+
+  \begin{block}{4\quad Encoder width is redundant}
+    \begin{figure}
+      \centering
+      \includegraphics[width=\linewidth]{figures/fig2_encoder.pdf}
+      \caption{Change in test loss when a single layer is narrowed (MNIST).}
+    \end{figure}
+    The first encoder layer can be reduced from 1024 to 32 units with the loss
+    staying within $\pm10\%$ of the full model. The loss rises only once that layer
+    becomes narrower than about 24 units, i.e.\ when it takes over the role of the
+    bottleneck. Narrowing the remaining encoder layers (a cascading search over
+    $2$--$4\times$ ranges, both datasets) gave the same flat result.
+  \end{block}
+
+  \begin{block}{5\quad Bottleneck width vs.\ intrinsic dimension}
+    \begin{figure}
+      \centering
+      \includegraphics[width=\linewidth]{figures/fig1_bottleneck.pdf}
+      \caption{Test loss against bottleneck width (dots: individual seeds).
+        Shaded: bend with 90\% interval. Dashed: TwoNN estimate.}
+    \end{figure}
+
+    \begin{table}
+      \centering
+      \begin{tabular}{l r r}
+        \toprule
+        & \textbf{MNIST} & \textbf{FashionMNIST} \\
+        \midrule
+        Bend [90\% interval] & 14.5 [14.0, 15.0] & 9.7 [9.5, 9.9] \\
+        \textbf{TwoNN} (primary) & 14.3 \;\; \textbf{agree} & 15.5 \;\; \textbf{disagree} \\
+        Levina--Bickel, $k{=}10$ / $20$ & 12.8 / 12.3 \;\; close & 13.5 / 12.6 \;\; close \\
+        Local PCA & 24 \;\; disagree & 25 \;\; disagree \\
+        \textbf{Decoder Jacobian} (primary) & 19 \;\; close & 19.5 \;\; disagree \\
+        \bottomrule
+      \end{tabular}
+      \caption{Pre-registered comparison of width estimates with the bend.}
+    \end{table}
+
+    \textbf{Result: the hypothesis holds on MNIST but not on FashionMNIST.} On MNIST
+    the training-free estimate matches the bend and agrees with published values
+    for this dataset~\cite{ansuini2019id}. On FashionMNIST the data-side estimators
+    report slightly \emph{more} dimensions than for MNIST, whereas the bend is
+    clearly \emph{lower}. The intervals reflect seed variation only, not the error
+    of the two-segment model; the FashionMNIST curve has no sharp corner.
+  \end{block}
+
+
+\end{column}
+
+\separatorcolumn
+
+% ===================================================== COLUMN 3
+\begin{column}{\colwidth}
+
+  \begin{block}{6\quad The decoder uses few directions}
+    \begin{columns}[c]
+      \begin{column}{0.54\linewidth}
+        \begin{figure}
+          \centering
+          \includegraphics[width=\linewidth]{figures/fig4_jacobian.pdf}
+          \caption{Median over seeds; bars show the range.}
+        \end{figure}
+      \end{column}
+      \begin{column}{0.44\linewidth}
+        Up to a width of 8, every latent unit is used. Beyond the bend the count
+        grows only slowly: a 64-unit bottleneck uses about \textbf{20 directions}
+        on both datasets, so most latent units are effectively redundant.
+        The count does not reach a strict plateau.
+      \end{column}
+    \end{columns}
+  \end{block}
+
+  \begin{block}{7\quad Tolerance rules depend on seed noise}
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.72\linewidth]{figures/fig3_oracle.pdf}
+      \caption{Width chosen by the 2\% rule in 2{,}000 seed resamples.}
+    \end{figure}
+    The rule selects the smallest width whose mean loss lies within 2\% of the full
+    model, a criterion common in pruning studies~\cite{blalock2020pruning}. On MNIST
+    the seed spread of the full model (std $4.1\times10^{-4}$) exceeds the 2\% band
+    ($1.4\times10^{-4}$), so the selected width varies from 24 to 64 by chance; on
+    FashionMNIST the spread is three times smaller. A \textbf{self-consistency
+    check}, i.e.\ how often the full model passes its own rule under fresh seeds
+    (MNIST 80\%, FashionMNIST 99.5\%), flags the unreliable case in advance.
+  \end{block}
+
+  \begin{block}{Exploratory analysis (post hoc)}
+    \begin{columns}[c]
+      \begin{column}{0.54\linewidth}
+        \begin{figure}
+          \centering
+          \includegraphics[width=\linewidth]{figures/fig5_exploratory.pdf}
+          \caption{All width estimates on one axis.}
+        \end{figure}
+      \end{column}
+      \begin{column}{0.44\linewidth}
+        On FashionMNIST, TwoNN (15.5) falls between the bend (9.7) and the 2\% rule
+        (24). A plausible explanation, not yet tested: intrinsic-dimension
+        estimators count \emph{how many} directions the data vary along, but not
+        \emph{how much} each one contributes to the reconstruction error.
+      \end{column}
+    \end{columns}
+  \end{block}
+
+
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+
+\end{document}

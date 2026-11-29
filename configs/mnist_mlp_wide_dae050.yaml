@@ -1,0 +1,26 @@
+# Denoising AE (DAE) reference — MNIST, sigma = 0.50.  RQ1 / Phase B pilot.
+#
+# The stronger of the two pilot noise levels. Paired with mnist_mlp_wide_dae025
+# it tests whether a LARGER noise level gives a NARROWER oracle width, holding
+# dataset, architecture, latent ceiling and recipe fixed.
+#
+# sigma is an INDEPENDENT VARIABLE, not a tunable hyperparameter (docs/PROTOCOL.md).
+#
+# Linear-theory prediction (scripts/clean_spectrum.py): 39 clean MNIST principal
+# directions have variance above sigma^2 = 0.25, versus 90 at sigma = 0.25.
+# Upper bound only — see the note in mnist_mlp_wide_dae025.yaml.
+name: mnist_mlp_wide_dae050
+data:
+  dataset: mnist
+model:
+  kind: mlp_ae
+  input_dim: 1024        # MNIST padded 28->32, flattened
+  widths: [1024, 512, 256, 128]
+  latent_dim: 64
+train:                    # FIXED recipe — do not tune per-model (docs/PROTOCOL.md)
+  batch_size: 256
+  lr: 0.001
+  epochs: 100
+  early_stop_patience: 15
+  input_noise: 0.50       # Gaussian sigma on the input; target stays clean
+log_ranks: true

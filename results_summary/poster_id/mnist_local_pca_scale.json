@@ -1,0 +1,45 @@
+{
+  "dataset": "mnist",
+  "label": "EXPLORATORY (designed after seeing Rule 2 results)",
+  "provenance": {
+    "git_commit": "6956ba4aefbd78921036ef001c3299e29fb7ac39",
+    "git_dirty": true,
+    "rule": "PROJECT_BLUEPRINT.md \u00a72c Rule 2",
+    "params": {
+      "N_POINTS": 10000,
+      "TWONN_DISCARD": 0.1,
+      "LB_KS": [
+        10,
+        20
+      ],
+      "LPCA_K": 50,
+      "LPCA_ANCHORS": 1000,
+      "LPCA_ENERGY": 0.9,
+      "RNG_SEED": 0
+    }
+  },
+  "k": 50,
+  "energy": 0.9,
+  "rows": [
+    {
+      "n_points": 10000,
+      "median_count": 24.0,
+      "median_patch_radius": 6.7490777369985855
+    },
+    {
+      "n_points": 20000,
+      "median_count": 24.0,
+      "median_patch_radius": 6.368868956150872
+    },
+    {
+      "n_points": 40000,
+      "median_count": 23.0,
+      "median_patch_radius": 6.025523136473667
+    },
+    {
+      "n_points": 54000,
+      "median_count": 23.0,
+      "median_patch_radius": 5.89247105137051
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "dataset": "fashionmnist",
+  "widths": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "n_seeds": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "bend": 9.679701110665416,
+  "ci90": [
+    9.480495742360432,
+    9.883092207210773
+  ],
+  "verdicts": {
+    "data:twonn": {
+      "value": 15.486447941264652,
+      "verdict": "disagree",
+      "primary": true
+    },
+    "data:levina_bickel_k10": {
+      "value": 13.482435575543775,
+      "verdict": "close",
+      "primary": false
+    },
+    "data:levina_bickel_k20": {
+      "value": 12.635627598922069,
+      "verdict": "close",
+      "primary": false
+    },
+    "data:local_pca_k50_e90": {
+      "value": 25.0,
+      "verdict": "disagree",
+      "primary": false
+    },
+    "network:energy99_plateau": {
+      "value": 19.5,
+      "verdict": "disagree",
+      "primary": true
+    },
+    "network:pr_plateau": {
+      "value": 10.462869437009799,
+      "verdict": "close",
+      "primary": false
+    }
+  },
+  "provenance": {
+    "git_commit": "6956ba4aefbd78921036ef001c3299e29fb7ac39",
+    "git_dirty": true,
+    "rule": "PROJECT_BLUEPRINT.md \u00a72c Rules 1 and 4"
+  }
+}

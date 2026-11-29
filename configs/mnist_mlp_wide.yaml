@@ -1,0 +1,17 @@
+# Over-parameterized MLP-AE reference model for MNIST.
+# Widths are 2x the original (mnist_mlp_full) to give the oracle room to compress.
+# Use this config for the Phase 1 oracle sweep; mnist_mlp_full is too tight at delta=2%.
+name: mnist_mlp_wide
+data:
+  dataset: mnist
+model:
+  kind: mlp_ae
+  input_dim: 1024        # MNIST padded 28->32, flattened
+  widths: [1024, 512, 256, 128]
+  latent_dim: 64
+train:                    # FIXED recipe — do not tune per-model (docs/PROTOCOL.md)
+  batch_size: 256
+  lr: 0.001
+  epochs: 100
+  early_stop_patience: 15
+log_ranks: true

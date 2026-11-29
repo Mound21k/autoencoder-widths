@@ -1,0 +1,19 @@
+# Over-parameterized MLP-AE reference model for FashionMNIST.
+# Same widths as mnist_mlp_wide on purpose: the cascade results must be directly
+# comparable. Purpose (2026-07-03): test whether the flat width-vs-loss curves
+# seen on MNIST are MNIST-specific or a property of the setup
+# (docs/PROTOCOL.md §5).
+name: fashionmnist_mlp_wide
+data:
+  dataset: fashionmnist
+model:
+  kind: mlp_ae
+  input_dim: 1024        # FashionMNIST padded 28->32, flattened (same as MNIST)
+  widths: [1024, 512, 256, 128]
+  latent_dim: 64
+train:                    # FIXED recipe — do not tune per-model (docs/PROTOCOL.md)
+  batch_size: 256
+  lr: 0.001
+  epochs: 100
+  early_stop_patience: 15
+log_ranks: true

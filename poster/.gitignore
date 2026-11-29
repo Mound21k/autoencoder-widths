@@ -1,0 +1,11 @@
+*.aux
+*.bbl
+*.blg
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+*:Zone.Identifier

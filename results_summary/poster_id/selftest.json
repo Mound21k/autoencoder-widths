@@ -1,0 +1,55 @@
+{
+  "provenance": {
+    "git_commit": "6956ba4aefbd78921036ef001c3299e29fb7ac39",
+    "git_dirty": true,
+    "rule": "PROJECT_BLUEPRINT.md \u00a72c Rule 2",
+    "params": {
+      "N_POINTS": 10000,
+      "TWONN_DISCARD": 0.1,
+      "LB_KS": [
+        10,
+        20
+      ],
+      "LPCA_K": 50,
+      "LPCA_ANCHORS": 1000,
+      "LPCA_ENERGY": 0.9,
+      "RNG_SEED": 0
+    }
+  },
+  "linear_5d": {
+    "true_dim": 5,
+    "estimates": {
+      "n_points": 10000,
+      "n_duplicates_dropped": 0,
+      "ambient_dim": 1024,
+      "twonn": 4.775386992759487,
+      "levina_bickel_k10": 4.6848220181295686,
+      "levina_bickel_k20": 4.623346081808277,
+      "local_pca_k50_e90": 4.0
+    },
+    "passes": {
+      "twonn": true,
+      "levina_bickel_k10": true,
+      "levina_bickel_k20": true,
+      "local_pca_k50_e90": true
+    }
+  },
+  "curved_10d": {
+    "true_dim": 10,
+    "estimates": {
+      "n_points": 10000,
+      "n_duplicates_dropped": 0,
+      "ambient_dim": 1024,
+      "twonn": 9.271578405362746,
+      "levina_bickel_k10": 9.107006671645594,
+      "levina_bickel_k20": 9.074906765552896,
+      "local_pca_k50_e90": 10.0
+    },
+    "passes": {
+      "twonn": true,
+      "levina_bickel_k10": true,
+      "levina_bickel_k20": true,
+      "local_pca_k50_e90": true
+    }
+  }
+}

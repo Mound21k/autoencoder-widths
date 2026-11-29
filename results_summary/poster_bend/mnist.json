@@ -1,0 +1,69 @@
+{
+  "dataset": "mnist",
+  "widths": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "n_seeds": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "bend": 14.469693932288852,
+  "ci90": [
+    13.976803037621217,
+    14.97996658681905
+  ],
+  "verdicts": {
+    "data:twonn": {
+      "value": 14.341864404462134,
+      "verdict": "agree",
+      "primary": true
+    },
+    "data:levina_bickel_k10": {
+      "value": 12.804798714229786,
+      "verdict": "close",
+      "primary": false
+    },
+    "data:levina_bickel_k20": {
+      "value": 12.2743543663726,
+      "verdict": "close",
+      "primary": false
+    },
+    "data:local_pca_k50_e90": {
+      "value": 24.0,
+      "verdict": "disagree",
+      "primary": false
+    },
+    "network:energy99_plateau": {
+      "value": 19.0,
+      "verdict": "close",
+      "primary": true
+    },
+    "network:pr_plateau": {
+      "value": 10.030122904615629,
+      "verdict": "close",
+      "primary": false
+    }
+  },
+  "provenance": {
+    "git_commit": "6956ba4aefbd78921036ef001c3299e29fb7ac39",
+    "git_dirty": true,
+    "rule": "PROJECT_BLUEPRINT.md \u00a72c Rules 1 and 4"
+  }
+}

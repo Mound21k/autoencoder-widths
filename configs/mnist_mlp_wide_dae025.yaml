@@ -1,0 +1,29 @@
+# Denoising AE (DAE) reference — MNIST, sigma = 0.25.  RQ1 / Phase B pilot.
+#
+# Identical to mnist_mlp_wide except for train.input_noise. That is deliberate:
+# dataset, architecture, latent ceiling and recipe are all held fixed, so any
+# shift in the bottleneck oracle width is caused by the denoising discipline
+# alone. This is the point of adding AE variants as a settings axis.
+#
+# sigma is an INDEPENDENT VARIABLE, not a tunable hyperparameter. Do not adjust
+# it to improve a result (docs/PROTOCOL.md).
+#
+# Linear-theory prediction (scripts/clean_spectrum.py): 90 clean MNIST principal
+# directions have variance above sigma^2 = 0.0625. That is an UPPER bound — it
+# counts linear directions, while a ReLU AE folds a curved manifold and needs
+# fewer. Recorded here so the measured knee can be compared against it.
+name: mnist_mlp_wide_dae025
+data:
+  dataset: mnist
+model:
+  kind: mlp_ae
+  input_dim: 1024        # MNIST padded 28->32, flattened
+  widths: [1024, 512, 256, 128]
+  latent_dim: 64
+train:                    # FIXED recipe — do not tune per-model (docs/PROTOCOL.md)
+  batch_size: 256
+  lr: 0.001
+  epochs: 100
+  early_stop_patience: 15
+  input_noise: 0.25       # Gaussian sigma on the input; target stays clean
+log_ranks: true

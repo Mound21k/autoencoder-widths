@@ -1,0 +1,34 @@
+# Sparse AE (L1 on the latent code) — MNIST, lambda = 1e-3.  RQ1 / Phase B pilot.
+#
+# Identical to mnist_mlp_wide except for train.l1_latent. Loss becomes
+#     MSE(x_hat, x) + lambda * mean(|z|)
+#
+# lambda is an INDEPENDENT VARIABLE, not a tunable hyperparameter. The intended
+# setting axis is the ladder {1e-4, 1e-3, 1e-2}; this is the middle rung and the
+# one the pilot runs first (docs/PROTOCOL.md).
+#
+# KNOWN FAILURE MODE — check before trusting any result from this config.
+# The latent layer is nn.Linear with NO activation and the decoder's first layer
+# is unconstrained, so the network can defeat the L1 penalty by rescaling: the
+# encoder shrinks z by a factor c, the decoder's input weight grows by 1/c, the
+# reconstruction is unchanged and the penalty falls toward zero without the
+# representation changing at all. results/<run>/latent_stats.json records the
+# evidence: hoyer_sparsity is scale-free and must RISE if the penalty is really
+# working, while mean_abs_z falling together with latent_in_weight_norm rising
+# is the signature of the rescaling escape. If that signature appears, the fix
+# is unit-norm columns on the decoder's input weight (dictionary-learning style).
+name: mnist_mlp_wide_sparse1e3
+data:
+  dataset: mnist
+model:
+  kind: mlp_ae
+  input_dim: 1024        # MNIST padded 28->32, flattened
+  widths: [1024, 512, 256, 128]
+  latent_dim: 64
+train:                    # FIXED recipe — do not tune per-model (docs/PROTOCOL.md)
+  batch_size: 256
+  lr: 0.001
+  epochs: 100
+  early_stop_patience: 15
+  l1_latent: 0.001        # lambda on mean(|z|)
+log_ranks: true

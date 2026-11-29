@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+results/
+*.pt
+.ipynb_checkpoints/
+.python-version
+.venv/
+.pytest_cache/
+github.token
+
+*.log

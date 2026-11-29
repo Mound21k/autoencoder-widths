@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Which Widths Matter in an Autoencoder? Bottleneck Size, Intrinsic Dimension, and Seed Noise"
+type: software
+authors:
+  - family-names: Shamsipoor
+    given-names: MohammadHossein
+    affiliation: Shahid Bahonar University of Kerman
+  - family-names: Khaleghi
+    given-names: Aida
+    affiliation: Iran University of Science and Technology
+  - family-names: Eftekhari
+    given-names: Mahdi
+    affiliation: Shahid Bahonar University of Kerman
+date-released: 2026-11-29
+url: "https://mound21k.github.io"
+license: MIT
+keywords:
+  - autoencoder
+  - intrinsic dimension
+  - network width
+  - seed variance
+  - representation learning
