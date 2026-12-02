@@ -5,7 +5,7 @@
 MohammadHossein Shamsipoor¹, Aida Khaleghi², Mahdi Eftekhari¹
 ¹ Shahid Bahonar University of Kerman · ² Iran University of Science and Technology
 
-Poster presented at the 11th Winter Seminar Series (WSS), 2026: [`poster/main.pdf`](poster/main.pdf)
+Poster submitted to the 11th Winter Seminar Series (WSS), 2026: [`poster/main.pdf`](poster/main.pdf)
 
 ---
 
